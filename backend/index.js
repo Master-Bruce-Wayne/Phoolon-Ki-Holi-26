@@ -31,7 +31,7 @@ app.get('/', (req,res) => {
 const startServer = async () => {
     try {
         await connectDB()
-        app.listen(PORT, "0.0.0.0",() => {
+        app.listen(PORT, process.env.HOST || "0.0.0.0",() => {
             console.log(` Server running on port ${PORT}`)
         })
     } catch (error) {

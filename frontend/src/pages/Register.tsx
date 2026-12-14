@@ -1,9 +1,4 @@
-import React from 'react'
-
-const Register = () => {
-  return (
-    <div>Register</div>
-  )
+import Account from './Account'
+export default function Register() {
+  return <Account signup />
 }
-
-export default Register

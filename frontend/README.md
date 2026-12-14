@@ -1,73 +1,15 @@
-# React + TypeScript + Vite
+# Phoolon Ki Holi
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run `npm ci` and `npm run dev` from this folder for a local preview. Run `npm run build` for the production bundle or `npm run lint` for the frontend checks.
 
-Currently, two official plugins are available:
+## Event details
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The preview uses 15 January 2027 as a provisional date. Venue and timings are pending. Update `src/festival.ts` and `public/phoolon-ki-holi.ics` when the schedule changes. Participation and suggestion forms open drafts addressed to the organising team in WhatsApp. Visitors review and send each message themselves.
 
-## React Compiler
+## Accounts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+For local signup and sign-in, install the dependencies in `../backend`, supply the variables from `.env.example` and run `npm run dev` there. The Vite development server proxies `/api` to port 3000. Set `VITE_API_BASE_URL` when building for a separate API origin. Set the backend’s `FRONTEND_URL` to the public frontend origin.
 
-## Expanding the ESLint configuration
+## Images and fonts
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The homepage illustration was generated for this invitation. Archive photographs and organiser contact links come from the [festival’s previous website](https://phoolon-ki-holi.vercel.app/gallery). Locally served Cormorant Garamond and DM Sans fonts include their licences in `public/fonts`.

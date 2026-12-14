@@ -29,7 +29,10 @@ export const register = async(req,res)=> {
             success:true
         })
     } catch(err) {
-        console.log(err);
+        if (err.code === 11000) {
+            return res.status(409).json({success:false, message:"An account with these details already exists."});
+        }
+        return res.status(500).json({success:false, message:"Account creation is unavailable. Please try again."});
     }
 };
 
@@ -73,7 +76,7 @@ export const login = async(req,res) => {
         });
 
     } catch(err) {
-        console.log(err);
+        return res.status(500).json({success:false, message:"Sign-in is unavailable. Please try again."});
     }
 }
 
@@ -85,6 +88,6 @@ export const logout = async(req,res) => {
             message:"Logged out successfully!"
         })
     } catch(err) {
-        console.log(err);
+        return res.status(500).json({success:false, message:"Sign-out is unavailable. Please try again."});
     }
 }

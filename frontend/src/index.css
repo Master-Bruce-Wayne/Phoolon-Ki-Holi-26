@@ -1,23 +1,135 @@
-@import "tailwindcss";
-
-/* Define your font faces */
-/* @font-face {
-  font-family: 'Futura';
-  src: url('/Fonts/Futura-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
-}
-
 @font-face {
-  font-family: 'HelveticaNow';
-  src: url('/Fonts/HelveticaNowText-Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-family: Cormorant;
+  src: url('/fonts/cormorant.ttf') format('truetype');
   font-style: normal;
-} */
-
-/* Define them in Tailwind's theme layer */
-/*
-@theme {
-  --font-futura: "Futura", sans-serif;
-  --font-helvetica: "HelveticaNow", sans-serif;
-} */
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url('/fonts/cormorant-italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans.ttf') format('truetype');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --paper: #faf4e8;
+  --cream: #fffaf0;
+  --wine: #64263d;
+  --rose: #9f3c4c;
+  --gold: #ae7944;
+  --ink: #382b2b;
+  --muted: #695854;
+  --line: #d9c9b2;
+  --serif: Cormorant, Georgia, serif;
+  font:
+    16px/1.55 'DM Sans',
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  scroll-padding-top: 24px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+button {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+figure,
+p,
+h1,
+h2 {
+  margin: 0;
+}
+svg {
+  flex-shrink: 0;
+}
+::selection {
+  background: #f1cd9b;
+  color: #4e2334;
+}
+:focus-visible {
+  outline: 3px solid #b46f25;
+  outline-offset: 4px;
+}
+em {
+  font-weight: 500;
+  color: var(--rose);
+}
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+.brand,
+.hero-subtitle {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+h1,
+h2 {
+  line-height: 0.99;
+  color: var(--wine);
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+}
+p {
+  color: var(--muted);
+}
+.container {
+  width: min(calc(100% - 96px), 1248px);
+  margin-inline: auto;
+}
+.skip {
+  position: fixed;
+  top: -8em;
+  left: 1em;
+  z-index: 50;
+  background: var(--wine);
+  color: white;
+  padding: 0.8em 1.2em;
+}
+.skip:focus {
+  top: 1em;
+}
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+}
